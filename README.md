@@ -1,6 +1,6 @@
 # OmniFocus AI Capture
 
-[中文说明](README.zh-CN.md) · [Download the latest release](https://github.com/luckykong/raycast-omnifocus-ai/releases/latest) · [Report an issue](https://github.com/luckykong/raycast-omnifocus-ai/issues)
+[中文说明](README.zh-CN.md) · [Releases](https://github.com/luckykong/raycast-omnifocus-ai/releases/latest) · [Report an issue](https://github.com/luckykong/raycast-omnifocus-ai/issues)
 
 Turn a message, meeting note or email into editable OmniFocus tasks from Raycast on macOS. You decide when to run the command and which tasks to save.
 
@@ -12,7 +12,7 @@ The first action gets a **deadline**. The meeting gets a **planned time**. Revie
 
 Use a current version of Raycast on macOS and [OmniFocus Pro](https://www.omnigroup.com/omnifocus/features/) with planned dates enabled (OmniFocus 4.7+ and a compatible database). You need access to Raycast AI or an OpenAI-compatible Chat Completions endpoint.
 
-1. Download `omnifocus-ai-capture.rayext` from [Releases](https://github.com/luckykong/raycast-omnifocus-ai/releases/latest) and open it in Raycast. For a source install, see below.
+1. Download the [v1.0.0 source](https://github.com/luckykong/raycast-omnifocus-ai/archive/refs/tags/v1.0.0.zip) and extract it. Run **Import Extension** in Raycast and choose the folder containing `package.json`. You can also use the [CLI installation steps](#build-from-source) below.
 2. Search Raycast for **Capture Tasks with AI** or `ofai`. Assign a hotkey in Settings → Extensions. No global shortcut is installed for you.
 3. Allow Raycast to control OmniFocus if macOS prompts. If reading selected text fails, check Privacy & Security → Accessibility or use clipboard-only mode.
 
@@ -22,6 +22,8 @@ Use a current version of Raycast on macOS and [OmniFocus Pro](https://www.omnigr
 - Review the source, dates and reminders. Add a note or leave it blank. For multiple tasks, uncheck any to skip and use **Edit this task** to adjust details. Press **⌘⇧E** to expand or collapse all.
 - Press **⌘↩** to save or **Esc** to cancel before saving. Saving rechecks unfinished tasks locally and warns about likely duplicates. Matching is approximate.
 - If a batch stops partway through, check OmniFocus before retrying. Earlier tasks may have been saved.
+
+The `.rayext` release asset is a build artifact. Some Raycast versions cannot open it directly. Use the source folder for installation.
 
 The form and note headings support English and Simplified Chinese. The model is asked to keep titles and summaries in the language of the source.
 
@@ -50,9 +52,9 @@ cd raycast-omnifocus-ai
 npm ci
 npm run lint
 npm test
-npm run bundle
+npm run install:local
 ```
 
-Run `npm run install:local` to install the local build into Raycast. This replaces any local development extension with the same ID. Use `npm run dev` for development.
+The final command installs the local build in Raycast and replaces any local development extension with the same ID. Use `npm run dev` for development or `npm run bundle` to produce an archive.
 
 An independent project by [luckykong](https://github.com/luckykong). MIT licensed.

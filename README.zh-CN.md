@@ -9,7 +9,7 @@
 ## 安装与使用
 
 1. 在 Mac 上准备新版 Raycast 和支持计划日期的 OmniFocus Pro 4.7 或以上版本。数据库也需要支持计划日期。识别需要 Raycast AI 权限或自定义的 OpenAI 兼容接口。
-2. 从 [Releases](https://github.com/luckykong/raycast-omnifocus-ai/releases/latest) 下载 `omnifocus-ai-capture.rayext`，用 Raycast 打开。也可以按英文说明从源码安装。
+2. 下载 [v1.0.0 源码](https://github.com/luckykong/raycast-omnifocus-ai/archive/refs/tags/v1.0.0.zip) 并解压，在 Raycast 中运行 **Import Extension**，选择包含 `package.json` 的文件夹。部分版本无法直接打开 `.rayext` 构建产物。也可以按[命令行安装说明](README.md#build-from-source)操作。
 3. 在 Raycast 设置的 Extensions 里搜索 `ofai` 或 **Capture Tasks with AI**，自行绑定空闲快捷键。Review Language 可切换确认页和备注标题的语言。
 4. 首次运行先核对数据发送说明。按 macOS 提示允许 Raycast 控制 OmniFocus。无法读取选区时，检查辅助功能权限或改用仅剪贴板。
 5. 默认优先使用选区，选区为空或读取失败时自动读取当前剪贴板。只在启动命令时读取。多项任务可取消勾选、单独编辑或统一补备注。按 **⌘⇧E** 展开或收起全部。
